@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Piku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #ffffff; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .messi-gradient { background: linear-gradient(to right, #c5a059, #f7ef8a, #c5a059); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .fade-in { animation: fadeIn 2.5s ease-in forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen px-6 overflow-x-hidden">
+
+    <header class="text-center mb-16 fade-in" style="animation-delay: 0.2s;">
+        <p class="text-sm tracking-widest uppercase text-gray-500 mb-2">19th January 2026</p>
+        <h1 class="text-6xl md:text-8xl font-bold mb-4">Happy Birthday, <span class="serif italic">Piku.</span></h1>
+        <div class="h-1 w-24 bg-yellow-600 mx-auto"></div>
+    </header>
+
+    <section class="max-w-2xl text-center mb-20 fade-in" style="animation-delay: 0.8s;">
+        <p class="text-xl md:text-2xl font-light leading-relaxed text-gray-300">
+            "You have to fight to reach your dream. You have to sacrifice and work hard for it."
+        </p>
+        <p class="mt-4 messi-gradient font-bold tracking-tighter text-2xl">— LEO MESSI</p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mb-24 fade-in" style="animation-delay: 1.4s;">
+        <div class="border-l border-gray-800 pl-6">
+            <h3 class="text-gray-500 uppercase text-xs tracking-widest mb-4">The Past</h3>
+            <p class="text-gray-400 italic">
+                Even the greatest players face a tough season. A chapter might have closed, Soham, but the book is a masterpiece in progress.
+            </p>
+        </div>
+        <div class="border-l border-gray-800 pl-6">
+            <h3 class="text-gray-500 uppercase text-xs tracking-widest mb-4">The Future</h3>
+            <p class="text-white">
+                The comeback is always stronger than the setback. 2026 is your "World Cup year." It's time to lace up and reclaim your pitch.
+            </p>
+        </div>
+    </section>
+
+    <footer class="text-center fade-in" style="animation-delay: 2s;">
+        <blockquote class="text-3xl md:text-5xl serif italic text-gray-200 mb-8">
+            "Don't look back, you're not going that way."
+        </blockquote>
+        <p class="text-gray-600 text-sm italic tracking-widest">Crafted With ❤️‍🩹 by Sus.</p>
+    </footer>
+
+    <script>
+        // Automatic Confetti on Load
+        window.onload = () => {
+            const duration = 4 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                // Left side launch
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#c5a059', '#ffffff', '#f7ef8a']
+                });
+                // Right side launch
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#c5a059', '#ffffff', '#f7ef8a']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        };
+    </script>
+</body>
+</html>
